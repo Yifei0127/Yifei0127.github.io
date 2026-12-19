@@ -17,4 +17,3 @@ I work on data analysis, predictive models and interaction design. The ChatBoy c
 Open index.html in a browser. Keep the images, video and résumé beside it.
 
 [Explore my portfolio](https://yifei-huang-informatics-26.rollingcow130.chatgpt.site) · Yifei Huang · Northeastern University
-
