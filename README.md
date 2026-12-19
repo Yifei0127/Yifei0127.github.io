@@ -2,7 +2,7 @@
 
 [Open the portfolio](https://yifei0127.github.io/) · [Résumé](resume.pdf)
 
-I work on data analysis, predictive models and interaction design. The ChatBoy section is a fictional walkthrough I use to explain design decisions. It stores no responses on a server. The sponsor materials are private.
+I work on data analysis, predictive models and interaction design. The ChatBoy case study includes a 72-second silent excerpt from our team’s V15 demonstration. The complete video, user manual and slides remain private.
 
 ## Project repositories
 
@@ -14,6 +14,7 @@ I work on data analysis, predictive models and interaction design. The ChatBoy s
 
 ## Local preview
 
-Open index.html in a browser. Keep the two PNGs and résumé beside it.
+Open index.html in a browser. Keep the images, video and résumé beside it.
 
 [Explore my portfolio](https://yifei-huang-informatics-26.rollingcow130.chatgpt.site) · Yifei Huang · Northeastern University
+
