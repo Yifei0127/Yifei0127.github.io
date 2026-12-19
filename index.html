@@ -32,7 +32,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 
 .film{margin:32px 0;padding:clamp(12px,2.3vw,28px);background:#faf8f4;color:#163b37;border-radius:14px}
 .film h4{font:30px Georgia;margin:0}.film .row{margin-bottom:18px}.film a{color:#17564d;font-size:14px}.screen{position:relative;background:#101916}.screen video{width:100%;aspect-ratio:8/5;display:block}
-#watch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;background:#103836;color:white;box-shadow:0 2px 18px #0003}
+#watch[hidden]{display:none!important}#watch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;background:#103836;color:white;box-shadow:0 2px 18px #0003}
 .chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.chapters button{font:14px Consolas,monospace;color:#18594d;background:#e6eee9;text-align:left;border-radius:6px;padding:12px}.chapters b{display:block;font:600 16px 'Segoe UI',sans-serif;margin-top:4px}.chapters button[aria-current=true],.chapters button:hover{background:#174d47;color:white}.film p{margin:14px 0 8px}
 @media(max-width:720px){.chapters{grid-template-columns:1fr 1fr}.chapters b{font-size:14px}.film h4{font-size:24px}.film p{font-size:15px}}
 </style>
