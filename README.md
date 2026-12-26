@@ -2,9 +2,15 @@
 
 [Open the portfolio](https://yifei0127.github.io/) · [Résumé](resume.pdf)
 
-I’m a Boston-based Informatics graduate from Northeastern University (MPS, December 2026). I use R and Tableau to compare options, evaluate models and communicate findings.
+I’m a Boston-based Informatics graduate from Northeastern University (MPS, December 2026). I use SQL, R and Tableau to compare options, evaluate models and communicate findings.
 
-## Start here
+## Featured project
+
+[**Spotify genre benchmarking**](https://yifei0127.github.io/spotify.html?v=genre-pairs) · [SQL and R code](https://github.com/Yifei0127/Spotify-Statistical-Analysis)
+
+Which genres add new tracks to a reference playlist? I compared 89,740 track IDs across 114 genre labels. At a popularity score of 70 or higher, electro adds **221** IDs beyond pop. All 67 qualifying pop-film IDs already appear in pop. Try a different pair or cutoff to see how the result changes.
+
+## More projects
 
 - [Library spending](https://yifei0127.github.io/#libraries) — Compare prediction errors and choose which 67 libraries to review.
 - [Campus diversity](https://yifei0127.github.io/#campus) — Explore enrollment and staffing in four Tableau views.
@@ -17,7 +23,6 @@ The ChatBoy case study includes a 72-second silent excerpt from our team’s V15
 - [Library Spending Analytics](https://github.com/Yifei0127/Library-Spending-Analytics)
 - [World Cup Analytics](https://github.com/Yifei0127/World-Cup-Analytics)
 - [University Rankings Tableau](https://github.com/Yifei0127/University-Rankings-Tableau)
-- [Spotify Statistical Analysis](https://github.com/Yifei0127/Spotify-Statistical-Analysis)
 - [Nexus AI Workspace](https://github.com/Yifei0127/Nexus-AI-Workspace)
 
 ## Local preview
