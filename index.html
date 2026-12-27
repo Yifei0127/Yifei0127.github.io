@@ -50,6 +50,26 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 @media(max-width:800px){.nx-attention__content{grid-template-columns:1fr}.model{grid-template-columns:1fr auto;gap:3px}.model span{grid-row:2;grid-column:1/-1}.matrix{font-size:12px;gap:3px}.matrix b{font-size:18px}.choices button{padding:8px 11px;font-size:14px}.lab .row{gap:5px}.lab .note{font-size:13px}.nx-attention h2{font-size:18px}.nx-attention__header button{font-size:14px;padding:6px 10px}}
 #zoom.staffing:after{content:"";position:absolute;top:0;right:0;width:11%;height:44%;background:white}
 
+
+#spotify .sp-counts{display:flex;gap:12px 7%;flex-wrap:wrap;margin:24px 0;font-size:14px}
+#spotify .sp-counts b{display:block;font:normal clamp(24px,2.3vw,32px)/1.2 Georgia;color:#116352}
+#spotify .sp-links{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;font-size:15px}
+#spotify fieldset{border:0;min-width:0;margin:0;padding:0}
+#spotify legend{font-size:14px;padding:0;margin:0 0 8px}
+#spotify input{position:absolute;opacity:0;width:1px;height:1px}
+#spotify label{display:inline-block;font-size:15px;font-weight:600;cursor:pointer;padding:8px 17px;border:1px solid #799d92;border-radius:24px;margin-right:5px}
+#spotify input:checked+label{background:#123b3a;color:white;border-color:#123b3a}
+#spotify input:focus-visible+label{outline:3px solid #ca6018;outline-offset:3px}
+#spotify .sp-results{display:none;font-size:15px;font-variant-numeric:tabular-nums}
+#sp60:checked~.sp-60,#sp70:checked~.sp-70,#sp80:checked~.sp-80{display:block}
+#spotify .sp-results p{margin:15px 0}
+#spotify .sp-results p:last-child{margin-bottom:0}
+#spotify .sp-key{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px}
+#spotify .sp-key b{margin-right:auto}#spotify .sp-key strong{min-width:5.6em;text-align:right;color:#006455}
+#spotify .sp-bar{display:flex;height:13px;margin:5px 0 14px}
+#spotify .sp-bar i{background:#91afa8}#spotify .sp-bar i+i{background:#006c5c}
+#spotify .graph h4{margin-bottom:13px}
+@media(max-width:430px){#spotify .sp-counts{gap:15px}#spotify .sp-key{font-size:13px;gap:5px}#spotify label{padding:8px 12px}}
 </style>
 <a class=skip href=#work>Skip to projects</a><nav id=top><a href=#top>YH.</a><a href=#work>Work</a><a href=#about>About</a><a href=#contact>Contact</a><a href="resume.pdf">Résumé ↗</a></nav>
 <main id=main><header><div><span class=label>Data Analyst &nbsp; / &nbsp; Boston, MA</span><h1>Yifei Huang</h1><p>I use R and Tableau to answer practical questions. With thousands of library budgets and time to review just 67, where would you start?</p><a class=btn href=#work>Explore my work ↓</a><a href="resume.pdf">View résumé ↗</a></div>
@@ -93,7 +113,44 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 <div class=choices id=when aria-label="Launch brief deadline" role=group><button>Yesterday</button><button>Tomorrow</button><button>Next week</button><button>Completed</button></div>
 <div id=nx></div><p class=note>Original panel and grouping logic · Sample tasks · Clock fixed at Dec 8, 2026, 9 am</p></div>
 <details class=case><summary>Data flow and query checks</summary><div class=cols><div><h4>From sample data to the panel</h4><p>Our prototype used sample data for all four connectors. A teammate’s module retrieved and sorted the tasks. My JavaScript handled the results, including what to show while a request was loading or if it failed.</p><p><b>Task flow</b><br>Workspace samples → FastAPI → grouped tasks → attention panel</p></div><div><h4>A missing user filter</h4><p>An early AI-generated query used the wrong column, reversed the priority order and left out the user filter. That last error was easy to miss. Someone else’s tasks could look perfectly ordinary. I’d test this with two accounts whose task lists have no overlap.</p><a href="#work">Back to project list ↑</a></div></div></details></article>
-<article id="spotify"><div><span class=label>06 / Individual study · SQL and R</span><h3>Spotify genre benchmarking</h3><p>I compared 114 genre labels to see which ones add distinct tracks to a reference playlist and how zero scores change the rankings.</p><p><a href="spotify.html?v=genre-pairs">Compare genres ↗</a> &nbsp; <a href="https://github.com/Yifei0127/Spotify-Statistical-Analysis">Code ↗</a></p></div><div class=demo><span class=label>New track IDs beyond pop</span><h3>+221</h3><p>At 70+, electro adds 221 IDs to the 317 in pop. All 67 qualifying pop-film IDs already appear in pop.</p><a href="#work">Back to projects ↑</a></div></article><section class=about id=about><div><h2>About me</h2><p>I earned my MPS in Informatics from Northeastern University in December 2026. My undergraduate background is in computer science and technology at Changzhou University.</p><p>The library project is the one I keep coming back to. Changing a single sorting rule put 31 more lower-income libraries on a review list. I did most of the analysis, and explaining that choice turned out to be harder than fitting the models.</p><p>I’m looking for entry-level data analyst, business analyst and business intelligence roles in the U.S., especially on teams that work with product or operations data.</p><a href=resume.pdf download>Download my résumé ↓</a></div><div><span class=label>Skills &amp; credentials</span><p><b>Analytics</b><br>R, SQL, MySQL, Excel, Tableau, Power BI</p><p><b>Development & design</b><br>Java, JavaScript, interactive prototyping</p><p><b>Collaboration</b><br>Usability analysis, design reviews, technical reporting</p><p>College English Test · Bands 4 and 6</p></div></section></main>
+<article id="spotify">
+<div><span class=label>06 / Individual study · SQL and R</span>
+<h3>Spotify genre benchmarking</h3>
+<p>Which genre should an independent artist explore next when building a reference playlist? I used SQL to identify tracks listed under multiple genres and R to check how much each genre adds.</p>
+<div class="sp-counts"><span><b>114,000</b>Source rows</span><span><b>89,740</b>Unique track IDs</span><span><b>114</b>Genre labels</span></div>
+<p>Pop-film had the highest average popularity score. Yet at 70 or above, it added no new tracks to Pop. Electro added <strong>221</strong>.</p>
+<div class="sp-links"><a class="btn" href="spotify.html?v=genre-pairs">Explore the dashboard ↗</a><a href="https://github.com/Yifei0127/Spotify-Statistical-Analysis">View code on GitHub ↗</a></div>
+</div>
+<figure><div class="graph"><h4>What does each genre add to Pop?</h4>
+<fieldset><legend>Minimum popularity score (0–100)</legend>
+<input type="radio" name="sp-cut" id="sp60" ><label for="sp60">60+</label><input type="radio" name="sp-cut" id="sp70" checked><label for="sp70">70+</label><input type="radio" name="sp-cut" id="sp80" ><label for="sp80">80+</label>
+<div class="sp-results sp-60">
+<p>Starting playlist: <strong>644 Pop track IDs</strong> scoring 60 or higher.</p>
+<div class="sp-key"><b>Pop-film</b><span>210 shared</span><strong>+320 new</strong></div><div class="sp-bar" aria-hidden="true"><i style="width:39.62264150943396%"></i><i style="width:60.37735849056604%"></i></div>
+<div class="sp-key"><b>Dance</b><span>58 shared</span><strong>+219 new</strong></div><div class="sp-bar" aria-hidden="true"><i style="width:10.943396226415095%"></i><i style="width:41.320754716981135%"></i></div>
+<div class="sp-key"><b>Electro</b><span>19 shared</span><strong>+430 new</strong></div><div class="sp-bar" aria-hidden="true"><i style="width:3.5849056603773586%"></i><i style="width:81.13207547169812%"></i></div>
+<p>At 60+, Pop-film adds 320 IDs. Raise the cutoff to 70 to see how much that changes.</p></div>
+<div class="sp-results sp-70">
+<p>Starting playlist: <strong>317 Pop track IDs</strong> scoring 70 or higher.</p>
+<div class="sp-key"><b>Pop-film</b><span>67 shared</span><strong>+0 new</strong></div><div class="sp-bar" aria-hidden="true"><i style="width:27.459016393442624%"></i><i style="width:0%"></i></div>
+<div class="sp-key"><b>Dance</b><span>58 shared</span><strong>+186 new</strong></div><div class="sp-bar" aria-hidden="true"><i style="width:23.770491803278688%"></i><i style="width:76.22950819672131%"></i></div>
+<div class="sp-key"><b>Electro</b><span>19 shared</span><strong>+221 new</strong></div><div class="sp-bar" aria-hidden="true"><i style="width:7.786885245901639%"></i><i style="width:90.57377049180327%"></i></div>
+<p>Electro brings the total to <strong>538</strong>. All 67 qualifying Pop-film IDs already appear in Pop.</p></div>
+<div class="sp-results sp-80">
+<p>Starting playlist: <strong>131 Pop track IDs</strong> scoring 80 or higher.</p>
+<div class="sp-key"><b>Pop-film</b><span>1 shared</span><strong>+0 new</strong></div><div class="sp-bar" aria-hidden="true"><i style="width:0.9433962264150944%"></i><i style="width:0%"></i></div>
+<div class="sp-key"><b>Dance</b><span>40 shared</span><strong>+66 new</strong></div><div class="sp-bar" aria-hidden="true"><i style="width:37.735849056603776%"></i><i style="width:62.264150943396224%"></i></div>
+<div class="sp-key"><b>Electro</b><span>11 shared</span><strong>+33 new</strong></div><div class="sp-bar" aria-hidden="true"><i style="width:10.377358490566039%"></i><i style="width:31.132075471698112%"></i></div>
+<p>At 80+, Dance adds 66 IDs, twice as many as Electro. The combined list has 197 IDs with Dance.</p></div>
+</fieldset></div><figcaption>Each row starts with Pop alone. Light bars show shared IDs, dark bars show new IDs. Compare lengths within each cutoff.</figcaption></figure>
+<details class=case><summary>How I counted tracks, tested assumptions and checked predictions</summary>
+<div class=cols><div><h4>One track, several labels</h4>
+<p>In the ALY6010 course dataset, 16,299 IDs appeared under multiple labels. I counted each ID once overall and once per genre. For 720 IDs with conflicting scores and no timestamps, I used the mean score. I checked the SQL overlap counts in R at all three cutoffs.</p>
+<h4>Why zero scores matter</h4><p>I kept 9,347 zero scores because their cause was unknown. Pop led on the share scoring 70+ (31.92%). Excluding zeros put Dance first (48.32%). Removing zeros shrank the denominator more for Dance.</p></div>
+<div><h4>Can sound predict popularity?</h4><p>I tested ten audio features using five folds, keeping credited artists separate across training and test sets. A tree ensemble reduced mean absolute error from 17.25 to 16.07 points compared with the training mean. That leaves substantial uncertainty for individual tracks.</p>
+<h4>How I’d use the results</h4><p>Choose genres that fit the intended sound, then compare how many new tracks they offer. Each genre started with 1,000 rows, so these counts cannot establish market share.</p>
+<p>I expanded my original R coursework with AI assistance for SQL, validation and the dashboard.</p><a href="#work">Back to projects ↑</a></div></div>
+</details></article><section class=about id=about><div><h2>About me</h2><p>I earned my MPS in Informatics from Northeastern University in December 2026. My undergraduate background is in computer science and technology at Changzhou University.</p><p>The library project is the one I keep coming back to. Changing a single sorting rule put 31 more lower-income libraries on a review list. I did most of the analysis, and explaining that choice turned out to be harder than fitting the models.</p><p>I’m looking for entry-level data analyst, business analyst and business intelligence roles in the U.S., especially on teams that work with product or operations data.</p><a href=resume.pdf download>Download my résumé ↓</a></div><div><span class=label>Skills &amp; credentials</span><p><b>Analytics</b><br>R, SQL, MySQL, Excel, Tableau, Power BI</p><p><b>Development & design</b><br>Java, JavaScript, interactive prototyping</p><p><b>Collaboration</b><br>Usability analysis, design reviews, technical reporting</p><p>College English Test · Bands 4 and 6</p></div></section></main>
 <footer id=contact><a href="https://www.linkedin.com/in/yifei-y-huang/">LinkedIn ↗</a><a href="https://github.com/Yifei0127">GitHub ↗</a><a href="mailto:yifei.y.huang@gmail.com">yifei.y.huang@gmail.com ↗</a><a href=#top>Back to top ↑</a></footer>
 <script>
 const $=s=>document.querySelector(s);
