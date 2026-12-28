@@ -86,7 +86,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 <article id="campus"><div><span class=label>02 / Higher education · R, SQL &amp; Tableau</span>
 <h3>Did staffing keep pace at Northeastern?</h3>
 <p>As a Northeastern graduate, I wanted to know how unusual my university’s growth was. Between the 2020 and 2026 Times Higher Education editions, enrollment rose from 19,575 to 29,623 full-time equivalent students. Only one of 31 similarly sized U.S. peers grew faster.</p>
-<a href="https://github.com/Yifei0127/University-Rankings-Tableau">Read the analysis and review the code ↗</a></div>
+<a href="https://github.com/Yifei0127/University-Rankings-Tableau">Read the analysis and review the code ↗</a> · <a href="https://github.com/Yifei0127/University-Rankings-Tableau/raw/main/Campus_Growth.twbx">Download Tableau workbook (.twbx) ↓</a></div>
 <div class=lab>
 <h4>Enrollment growth since the 2020 edition</h4>
 <p>Choose how close each peer’s starting enrollment had to be to Northeastern’s.</p>
@@ -95,7 +95,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 <div style="flex:2 1 490px;min-width:0"><svg viewBox="0 0 490 270" role="img" id=pathNE style="font:15px Segoe UI,Arial"></svg></div>
 <div style="flex:1 1 230px" aria-live=polite><b style="color:#993725">Northeastern &nbsp; +51.33%</b><br><b style="color:#126260" id=medianNE></b>
 <p id=ratioNE></p><small>A rising ratio suggests staffing grew more slowly if the reporting scope stayed consistent. It cannot tell us whether classes got larger.</small></div></div>
-<p><b>Why check the 2025 edition?</b> It accounts for 4,960 of the 10,048 additional student FTE. I’d check which campuses were included and how enrollment was counted before using that jump to forecast staffing needs.</p>
+<p><b>Why check the 2025 edition?</b> It accounts for 4,960 of the 10,048 additional student FTE. Northeastern’s <a href="https://facts.northeastern.edu/2021/">fall 2021</a> and <a href="https://facts.northeastern.edu/2022/">fall 2022</a> counts show 3,730 more international graduate students. That points to a possible contributor. The university counts people, so the figures cannot directly explain a change measured in FTE.</p>
 <p class=note>Source · THE World University Rankings. Editions can lag the academic years they describe. Each line shows cumulative growth. Peer medians exclude Northeastern and use available observations from schools reporting at both endpoints.</p></div>
 <details class=case><summary>How the comparison works</summary><div class=cols><div><h4>Follow the same schools</h4><p>At ±20%, 37 other U.S. schools qualified by size. I matched 31 by name in 2026. Restricting the comparison to 29 with all seven editions moved median growth from 4.79% to 5.02%.</p></div><div><h4>Measure change within each school</h4><p>I calculated each school’s change first, then took the median. This gives each peer equal weight. Schools with similar enrollment can still differ in funding and program mix.</p><a href="https://github.com/Yifei0127/University-Rankings-Tableau/blob/main/sensitivity.csv">See all 12 Northeastern comparisons ↗</a></div></div></details>
 <details class=case><summary>Original Tableau dashboard · ALY6070 team project</summary><p>I designed this campus dashboard for a four-person project. The Northeastern comparison above is a separate portfolio extension.</p><div class=lab id=viz>
