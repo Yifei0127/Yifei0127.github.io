@@ -6,28 +6,28 @@
 <nav><a href="./#libraries">Yifei Huang</a><a href="https://github.com/Yifei0127/Library-Spending-Analytics">Code &amp; methods ↗</a></nav>
 <header><small>Public libraries &nbsp; / &nbsp; FY 2024 &nbsp; / &nbsp; Review planning</small>
 <h1>Which libraries get a closer look?</h1>
-<p>With 67 reviews available, taking the largest spending gaps reaches just one library in the lower operating income group. Reaching 13 still captures 95.38% of the maximum gap dollars.</p>
-<div class="metrics"><span><b>3,356</b>Eligible libraries</span><span><b>672</b>Test libraries</span><span><b>316</b>In the lower group</span></div></header>
+<p id="summary">Choose a model, a review capacity and a minimum share of gap dollars to retain.</p>
+<div class="metrics"><span><b>3,356</b>Eligible libraries</span><span><b>672</b>Test libraries</span><span><b>316</b>With lower operating revenue</span></div></header>
 <section><div class="tools">
 <label>Spending estimate<select id="model"><option>Tuned forest</option><option>Expanded regression</option><option>Random forest</option></select></label>
 <label>Reviews available<select id="cap"><option>34</option><option selected>67</option><option>101</option></select></label>
 <label>Minimum retained<select id="floor"><option>80%</option><option>85%</option><option>90%</option><option selected>95%</option><option>98%</option><option>100%</option></select></label>
 <button id="reset">Reset</button></div>
 <p class="note">Each gap is the absolute difference between reported annual digital spending and the model estimate. Choose how much of the largest possible sum of gaps to retain at this capacity.</p>
-<div class="board"><div class="panel" aria-live="polite"><small>Lower / higher income reviews</small><b id="mix"></b><small>Share of all test gap dollars</small><b id="share"></b><small>Retained vs. largest gaps</small><b id="kept"></b><div id="status" class="pill"></div><p id="result"></p></div>
+<div class="board"><div class="panel" aria-live="polite"><small>Lower / higher operating revenue</small><b id="mix"></b><small>Share of all test gap dollars</small><b id="share"></b><small>Retained vs. largest gaps</small><b id="kept"></b><div id="status" class="pill"></div><p id="result"></p></div>
 <div class="chart"><h2>Coverage by allocation</h2><div class="note">Vertical axis · share of all absolute gaps in the test set</div>
 <svg viewBox="0 0 540 200" id="plot" role="img" aria-label="Coverage by number of lower group reviews"></svg>
 <label for="manual">Lower group reviews · <output id="count"></output></label><input type="range" id="manual" min="0" max="67" value="13"><div class="legend"><span>0</span><span id="max"></span></div>
 <div class="note">The dashed line marks the minimum. The dot shows your allocation.</div></div></div>
 <div id="presets"><button id="auto">Most lower-group reviews within target</button><button id="peak">Largest gaps</button><button id="prop">Proportional split</button></div>
-<p id="explain"></p><p class="note">The 95% target is an illustrative policy choice. Gaps can reflect shared licenses, reporting differences or model error. They do not establish waste or savings.</p></section>
-<section><small>01 / Sensitivity</small><h2>Does the model change the list?</h2><p>Each row uses the most lower-group reviews that meet your target. Compare the names on those lists using the overlap count with your current selection.</p>
+<p id="explain"></p><p class="note">The retention target is a policy choice. Gaps can reflect shared licenses, reporting differences or model error. They do not establish waste or savings.</p></section>
+<section><small>01 / Sensitivity</small><h2>Does the model change the list?</h2><p>Each row uses the most lower-group reviews that meet your target. IDs in common counts the study IDs that also appear on your current list.</p>
 <div class="scroll"><table><thead><tr><th>Model</th><th>Test MAE</th><th>Lower / higher</th><th>Coverage</th><th>Retained</th><th>IDs in common</th></tr></thead><tbody id="compare"></tbody></table></div></section>
 <section><div class="row"><div><small>02 / Current allocation</small><h2>Review list</h2></div><button class="primary" id="download">Download list for Excel (.csv)</button></div>
 <p class="note">Study IDs replace library names. Positive gaps mean spending above the estimate. Negative gaps deserve a different follow-up, such as checking who paid for access. Amounts shown in USD, rounded after ranking.</p>
-<div class="scroll"><table><thead><tr><th>Study ID</th><th>Operating income group</th><th>Reported</th><th>Estimated</th><th>Signed gap</th></tr></thead><tbody id="list"></tbody></table></div><div class="row" style="margin-top:15px"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></section>
+<div class="scroll"><table><thead><tr><th>Study ID</th><th>Operating revenue group</th><th>Reported</th><th>Estimated</th><th>Signed gap</th></tr></thead><tbody id="list"></tbody></table></div><div class="row" style="margin-top:15px"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></section>
 <section><details><summary>Data, assumptions and validation</summary>
-<p>IMLS FY 2024 Public Libraries Survey. The sample includes single-outlet systems serving 5,000–50,000 people. The lower group has operating revenue at or below the development median ($561,191). This is a library budget measure, not household income.</p>
+<p>IMLS FY 2024 Public Libraries Survey. The sample includes single-outlet systems serving 5,000–50,000 people. The lower group has operating revenue at or below the development median ($561,191). Groups reflect library operating revenue.</p>
 <p>The original two-person R study used 2,684 development cases and five-fold cross-validation. The planning exercise reuses 672 test estimates. For each possible split, take the largest absolute gaps within each group. A proportional split rounds the lower group’s share of 672 to the nearest slot.</p>
 <p>Coverage divides selected absolute gaps by all 672 absolute gaps for that model. Retention divides selected gaps by the maximum for the same model and number of reviews. The financial unit is annual electronic materials spending per library. Actual contracts, time spent and review outcomes are unavailable.</p>
 <p>Yifei Huang &amp; Rurui Tian · ALY6610. I led the team analysis and extended the policy comparison with AI assistance. <a href="https://github.com/Yifei0127/Library-Spending-Analytics">Reproduction notes and sources</a>.</p></details></section>
@@ -721,9 +721,11 @@ function update(){
 function render(i){
  k=i;selection=plan.pick(k);page=0;const v=plan.curve[k],ratio=v/plan.best,ok=ratio+1e-12>=target,prop=Math.round(n*316/672);
  const set=(id,s)=>el(id).textContent=s;
+ const modelName=el('model').options[el('model').selectedIndex].text;
+ set('summary',modelName+' · With '+n+' review slots, ranking by absolute gap alone selects '+plan.peak+' from the lower operating revenue group. Your list includes '+k+' from that group and retains '+pct(ratio)+' of the maximum gap dollars.');
  set('mix',k+' / '+(n-k));set('share',pct(v));set('kept',pct(ratio));set('status',ok?'Meets the '+el('floor').value+' target':'Below the '+el('floor').value+' target');el('status').className=ok?'pill':'pill miss';
- set('result','The largest-gap list covers '+pct(plan.best)+' of all gaps and includes '+plan.peak+' lower-group '+(plan.peak===1?'library.':'libraries.'));
- set('explain','At this target, up to '+plan.auto+' of the '+n+' reviews can go to the lower group. '+(plan.auto<n?'Giving that group one more slot would retain '+pct(plan.curve[plan.auto+1]/plan.best)+'.':''));
+ set('result','The largest-gap list covers '+pct(plan.best)+' of all test gap dollars.');
+ set('explain','At a '+el('floor').value+' target, up to '+plan.auto+' of the '+n+' reviews can go to the lower group. '+(plan.auto<n?'Giving that group one more slot would retain '+pct(plan.curve[plan.auto+1]/plan.best)+'.':''));
  el('manual').value=k;set('count',k);for(const [id,x] of [['auto',plan.auto],['peak',plan.peak],['prop',prop]])el(id).setAttribute('aria-pressed',x===k);
  const X=j=>61+j/n*454,Y=s=>175-154*s/plan.best;
  el('plot').innerHTML=[0,.5,1].map(r=>'<path stroke="#becfc5" d="M61 '+Y(r*plan.best)+'h454"/><text x="53" text-anchor="end" y="'+(Y(r*plan.best)+5)+'" fill="#34534b">'+Math.round(r*plan.best*100)+'%</text>').join('')+'<path stroke="#935728" stroke-width="2" stroke-dasharray="6 5" d="M61 '+Y(target*plan.best)+'h454"/><polyline fill="none" stroke="#116459" stroke-width="4" points="'+plan.curve.map((s,j)=>X(j)+','+Y(s)).join(' ')+'"/><circle cx="'+X(k)+'" cy="'+Y(v)+'" r="7" fill="#103c38" stroke="white" stroke-width="2"/>';
@@ -740,7 +742,7 @@ el('manual').oninput=e=>render(+e.target.value);el('auto').onclick=()=>render(pl
 el('prev').onclick=()=>{page--;showList()};el('next').onclick=()=>{page++;showList()};
 el('reset').onclick=()=>{el('model').selectedIndex=0;el('cap').value='67';el('floor').value='95%';update()};
 el('download').onclick=()=>{
- const csv=['Study_ID,Income_group,Reported_USD,Estimate_USD,Signed_gap_USD,Absolute_gap_USD,Model,Capacity,Lower_slots,Retention_target,Retention_actual,Coverage_actual',...selection.map(r=>[r.id,r.low?'Lower':'Higher',r.actual,r.est.toFixed(2),r.gap.toFixed(2),Math.abs(r.gap).toFixed(2),el('model').value,n,k,target,plan.curve[k]/plan.best,plan.curve[k]].join(','))].join('\r\n');
+ const csv=['Study_ID,Operating_revenue_group,Reported_USD,Estimate_USD,Signed_gap_USD,Absolute_gap_USD,Model,Capacity,Lower_slots,Retention_target,Retention_actual,Coverage_actual',...selection.map(r=>[r.id,r.low?'Lower':'Higher',r.actual,r.est.toFixed(2),r.gap.toFixed(2),Math.abs(r.gap).toFixed(2),el('model').value,n,k,target,plan.curve[k]/plan.best,plan.curve[k]].join(','))].join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Library_reviews_'+n+'_'+k+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 };update()
 </script></html>
