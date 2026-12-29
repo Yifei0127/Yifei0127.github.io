@@ -68,7 +68,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 #spotify .sp-bar i{background:#91afa8}#spotify .sp-bar i+i{background:#006c5c}
 #spotify .graph h4{margin-bottom:13px}
 @media(max-width:430px){#spotify .sp-counts{gap:15px}#spotify .sp-key{font-size:13px;gap:5px}#spotify label{padding:8px 12px}}
-</style>
+#dispatch{background:#f1ede2;border-top:5px solid #194b49;border-radius:0}#dispatch h4{font:normal clamp(23px,3vw,34px) Georgia;margin:22px 0}#sliders{display:flex;gap:16px 36px;flex-wrap:wrap}#sliders label{flex:1 1 235px;font-size:15px}#sliders output{float:right;font-weight:bold}#sliders input{width:100%;accent-color:#145854;margin:10px 0}#routePlot{font:15px/1.45 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}.stop{display:grid;grid-template-columns:185px 1fr 210px;gap:18px;align-items:center;padding:9px 0;border-bottom:1px solid #d3cec0}.stop b{text-align:right;font-size:14px}.rail{position:relative;background:#dad7cc;height:10px}.rail i{background:#17665e;display:block;height:100%}.rail em{position:absolute;width:2px;top:-4px;height:18px;background:#192f35}.stop.over i{background:#af4523}.stop.over b{color:#92381e}@media(max-width:760px){.stop{grid-template-columns:1fr auto;gap:6px}.rail{grid-row:2;grid-column:1/-1}.stop b,#routePlot{font-size:12px}#dispatch .choices button{font-size:13px;padding:6px 9px}}</style>
 <a class=skip href=#work>Skip to projects</a><nav id=top><a href=#top>YH.</a><a href=#work>Work</a><a href=#about>About</a><a href=#contact>Contact</a><a href="resume.pdf">Résumé ↗</a></nav>
 <main id=main><header><div><span class=label>Data Analyst &nbsp; / &nbsp; Boston, MA</span><h1>Yifei Huang</h1><p>I work with R, SQL, Tableau and Power BI. If a team can review only 67 of 672 library budgets, where should it start?</p><a class=btn href=#work>Explore my work ↓</a><a href="resume.pdf">View résumé ↗</a></div>
 <svg class=hero viewBox="0 0 500 380" aria-hidden=true><rect width="500" height="380" fill="#103b39"/><circle cx="338" cy="121" r="78" fill="#d7f494"/><g id=waves></g><text x="24" y="35" font-size="12" fill="white" font-family="monospace" letter-spacing="2">DATA ANALYTICS / 2026</text></svg></header>
@@ -97,14 +97,22 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 <p class=note>Source · THE World University Rankings. Editions can lag the academic years they describe. Each line shows cumulative growth. Peer medians exclude Northeastern and use available observations from schools reporting at both endpoints.</p></div>
 <details class=case><summary>How the comparison works</summary><div class=cols><div><h4>Follow the same schools</h4><p>At ±20%, 37 other U.S. schools qualified by size. I matched 31 by name in 2026. Restricting the comparison to 29 with all seven editions moved median growth from 4.79% to 5.02%.</p></div><div><h4>Measure change within each school</h4><p>I calculated each school’s change first, then took the median. This gives each peer equal weight. Schools with similar enrollment can still differ in funding and program mix.</p><a href="https://github.com/Yifei0127/University-Rankings-Tableau/blob/main/sensitivity.csv">See all 12 Northeastern comparisons ↗</a></div></div></details>
 </article>
-<article id="football"><div><span class=label>03 / Team modeling project · R</span><h3>World Cup outcomes</h3><p>My teammates and I used 850 match records to estimate the final result and total goals at halftime.</p><p><a href="https://github.com/Yifei0127/World-Cup-Analytics">View project on GitHub ↗</a></p><details><summary>The model missed most draws</summary><p>Our classifier got 66.7% of training records right overall. For matches that ended in a draw, that figure fell to 27.4%.</p></details></div>
-<div class=lab id=match>
-<div class=row><h4>Predictions by match result</h4><small>850 training records</small></div>
-<p>Choose the actual result to see how the model classified those matches.</p>
-<div class=choices id=actual role=group aria-label="Actual match result"><button>Home win</button><button>Draw</button><button>Away win</button></div>
-<div class=matrix id=matrix></div>
-<p class=insight aria-live=polite id=recall></p><p class=note>WorldCupMatches · In-sample predictions · Correct classifications outlined</p></div>
-<details class=case><summary>Model inputs and testing plans</summary><div class=cols><div><h4>Halftime scores, attendance and year</h4><p>Our three-person team used these inputs in a multinomial logistic regression to classify match results. For total goals, we added tournament stage and used cross-validation to tune Ridge and LASSO models.</p><table><caption>Match records · In-sample classification</caption><thead><tr><th scope=col>Outcome</th><th scope=col>Actual</th><th scope=col>Correct</th></tr></thead><tbody><tr><th scope=row>Home win</th><td>486</td><td>415</td></tr><tr><th scope=row>Away win</th><td>174</td><td>100</td></tr><tr><th scope=row>Draw</th><td>190</td><td>52</td></tr></tbody></table></div><div><h4>Testing on a later World Cup</h4><p>I’d reserve the next tournament for testing and compare the goal estimates with a simple prediction based on the halftime score. For the outcome model, I’d report how many draws it caught alongside the overall accuracy.</p><a href="#work">Back to project list ↑</a></div></div></details></article>
+<article id="football"><div><span class=label>03 / Transit operations · SQL, R &amp; Excel</span>
+<h3>World Cup 2026<br>Matchday transit planning</h3>
+<p>Could NJ TRANSIT move every post-match crowd within an hour? I tested eight outbound counts against a fixed service rate, checked five camera estimates and examined ticket sales for seven Boston matches.</p>
+<p>At 24,000 passengers per hour, three New Jersey matches would need more time. The busiest would take just under 66 minutes. In practice, service rates varied and seven matches cleared in an hour.</p>
+<p><a href="https://github.com/Yifei0127/World-Cup-Analytics">Data, SQL &amp; R ↗</a> &nbsp; <a href="https://raw.githubusercontent.com/Yifei0127/World-Cup-Analytics/main/Transit_Planner.xlsx">Download Excel planner ↓</a></p></div>
+<div class=lab id=dispatch>
+<div class=choices id=lines role=group aria-label="Transit analysis"><button>NJ clearance</button><button>Boston sales</button><button>Camera check</button></div>
+<h4 id=routeTitle></h4>
+<div id=sliders></div>
+<p class=insight aria-live=polite id=routeStat></p>
+<div id=routePlot></div>
+<p class=note id=routeNote></p>
+</div>
+<details class=case><summary>Planning decisions and data limits</summary><div class=cols>
+<div><h4>Test the busiest departures</h4><p>France–Senegal, Panama–England and Norway–Senegal each exceeded 24,000 outbound movements. At a constant rate, covering the largest volume in one hour requires 26,221 per hour. The model assumes everyone is ready to leave together. It cannot estimate individual waits or staffing costs.</p></div>
+<div><h4>Check inventory before changing service</h4><p>Boston ran 14 round trips per match. The June 17 sales snapshot covered three upcoming fixtures at different booking stages. Compare future sales at equal lead times and check actual ticket availability before adjusting trains.</p><p>This AI-assisted portfolio extension uses new public data. My team’s <a href="https://github.com/Yifei0127/World-Cup-Analytics/blob/main/analysis.Rmd">original halftime study</a> is separate.</p></div></div></details></article>
 <article id="chatboy" class="feature">
 <div class="cbintro"><div><span class=label>04 / Team capstone &nbsp; · &nbsp; Interaction design</span><h3>ChatBoy</h3><p>For my capstone, I designed how readers mark signs of pressure in a relationship story and explain what they noticed.</p></div><div><span class=label>My role &nbsp; / &nbsp; UX design lead</span>For the Feminine Intelligence Agency, I compared existing tools, prototyped the reading experience and turned usability findings into design changes. Our three-person team owned intake and onboarding. A second team handled scoring.</div></div>
 <section class=film aria-label="ChatBoy product walkthrough">
@@ -456,13 +464,37 @@ choose('bandNE',i=>{
  chart.setAttribute('aria-label','Growth by THE edition, 2020 through 2026. Northeastern '+neu.join(', ')+' percent. Median of available peers '+peer.join(', ')+' percent.');
  chart.innerHTML=[0,10,20,30,40,50].map(d=>label(0,y(d)+5,d+'%')+'<path stroke="#bccdc6" d="M44 '+y(d)+'h372"/>').join('')+neu.map((_,j)=>label(x(j)-17,259,2020+j)).join('')+line(neu,'#993725','Northeastern')+line(peer,'#126260','Peer median');
 },1);
-const classes=['Home win','Draw','Away win'],matrix=[[415,46,25],[112,52,26],[46,28,100]];
-choose('actual',i=>{
- let html='<span role=columnheader>Actual ↓<br>Predicted →</span>'+classes.map(x=>'<span class=title role=columnheader>'+x+'</span>').join('');
- matrix.forEach((r,j)=>{html+='<span class="'+(i===j?'title':'')+'">'+classes[j]+'</span>'+r.map((v,k)=>'<b class="'+(j===k?'correct ':'')+(j===i?(k===j?'on':'wrong'):'')+'" aria-label="Actual '+classes[j]+', predicted '+classes[k]+', '+v+'">'+v+'</b>').join('')});
- $('#matrix').innerHTML=html;
- const row=matrix[i],n=row.reduce((a,b)=>a+b),c=row[i];
- $('#recall').textContent=c+' of '+n+' correct ('+(100*c/n).toFixed(1)+'% recall). '+['The model classified 46 home wins as draws and 25 as away wins.','Of 190 draws, 112 were classified as home wins. That single error accounts for more than half of all draws.','The model missed 74 away wins, calling 46 home wins and 28 draws.'][i];
-},1);
+;(()=>{
+const nj=[[7,"Brazil / Morocco",21271,21695,60],[17,"France / Senegal",25797,26221,70],[41,"Norway / Senegal",25568,25946,60],[56,"Ecuador / Germany",20593,20857,60],[67,"Panama / England",25702,26009,60],[77,"France / Sweden",22631,22816,60],[91,"Brazil / Norway",21856,22258,60],[104,"Spain / Argentina",20114,21024,60]], bos=[["06/13","Haiti / Scotland",19900,19900,14],["06/16","Iraq / Norway",11545,11545,14],["06/19","Scotland / Morocco",19107,16113,14],["06/23","England / Ghana",16261,11206,14],["06/26","Norway / France",17798,11124,14],["06/29","Germany / Paraguay",10912,0,14],["07/09","France / Morocco",13417,0,14]], cam=new Map([[7,20850],[17,24983],[67,25247],[77,23898],[104,20184]]);
+const fmt=n=>n.toLocaleString('en-US'), box=$('#sliders');
+choose('lines',i=>{
+ $('#routeTitle').textContent=['How many matches fit the time limit?','Which dates would trigger a review?','How close were the camera counts?'][i];
+ const params=[[['Passengers per hour',18000,30000,500,24000],['Minutes available',50,90,5,60]],[['Review threshold (%)',70,100,1,90]],[]][i];
+ box.innerHTML=params.map(([name,min,max,step,value])=>'<label>'+name+'<output></output><input aria-label="'+name+'" type=range min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>').join('');
+ function draw(){
+ const [a,t]=Array.from(box.querySelectorAll('input'),x=>{x.previousElementSibling.value=fmt(+x.value);return +x.value});
+ let stat,note,rows;
+ if(i===0){
+ const cap=Math.floor(a*t/60),count=nj.filter(r=>r[3]<=cap).length,actual=nj.filter(r=>r[4]<=t).length;
+ stat=count+' of 8 within target in the simulation. Reported at or below '+t+' minutes: '+actual+' of 8.';
+ rows=nj.map(([id,g,arr,out,min])=>[g,out/30000,cap/30000,out>cap,fmt(out)+' · '+(60*out/a).toFixed(1)+' min'+(out>cap?' · over':'')]);
+ note='Bars show outbound movements. The line marks the modeled limit of '+fmt(cap)+' people when within scale. Times are simulated. Source: NJ TRANSIT.';
+ }else if(i===1){
+ const lim=a*200;
+ stat=bos.filter(r=>r[2]>=lim).length+' of 7 dates at or above '+fmt(lim)+' tickets on final sales.';
+ rows=bos.map(([d,g,n])=>[d+' '+g,n/20000,lim/20000,n>=lim,fmt(n)+(n>=lim?' · review':'')]);
+ note='Round-trip ticket sales, separate from actual boardings. The 20,000 reference is approximate. June 13 reportedly sold out at 19,900. Sources: City of Boston and The Boston Globe.';
+ }else{
+ const pairs=nj.filter(r=>cam.has(r[0]));
+ stat='5 paired matches · Mean absolute difference of '+(pairs.reduce((s,r)=>s+Math.abs(cam.get(r[0])-r[3]),0)/pairs.length).toFixed(1)+' movements.';
+ rows=pairs.map(([id,g,arr,out])=>[g,cam.get(id)/30000,out/30000,false,fmt(cam.get(id))+' vs '+fmt(out)]);
+ note='Bars show NYU camera estimates. Markers show NJ TRANSIT outbound counts. Counting boundaries differ. Three matches without estimates are excluded.';
+ }
+ $('#routePlot').innerHTML=rows.map(([g,p,m,over,v])=>'<div class="stop '+(over?'over':'')+'"><span>'+g+'</span><div class=rail><i style="width:'+100*p+'%"></i>'+(m<=1?'<em style="left:'+100*m+'%"></em>':'')+'</div><b>'+v+'</b></div>').join('');
+ $('#routeStat').textContent=stat;$('#routeNote').textContent=note;
+ }
+ box.oninput=draw;draw()
+})
+})();
 
 </script></html>
