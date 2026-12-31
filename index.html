@@ -39,15 +39,13 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 .lab{grid-column:1/-1;order:2;padding:clamp(18px,3vw,38px);background:#e7efea;border-radius:16px;min-width:0}
 .lab h4{font:normal clamp(26px,3vw,37px)/1.12 Georgia;letter-spacing:-.035em}
 .lab p{margin:12px 0 16px;max-width:75ch}.lab .note{font-size:14px;margin:18px 0 0;opacity:.88}
-.lab .choices{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.choices button,.nx-attention button{font-size:15px;min-height:42px;padding:8px 16px;background:white;color:#154541;border:1px solid #779990}
+.lab .choices{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.choices button{font-size:15px;min-height:42px;padding:8px 16px;background:white;color:#154541;border:1px solid #779990}
 .choices button[aria-pressed=true],.choices button:hover{background:#124840;color:white}
-.night{background:#241d33;color:#fef9ff}.night small{color:#f9b6da}.night .choices button[aria-pressed=true],.night .choices button:hover{background:#ffb8df;color:#2a152b}
-.nx-attention__header{display:flex;align-items:center;justify-content:space-between;gap:12px}.nx-attention h2{font:600 22px 'Segoe UI',sans-serif;margin:0}.nx-attention__content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.nx-attention__group{border-radius:12px;background:#382f49;padding:18px;border-top:4px solid #e69ab9}.nx-attention__group:nth-child(2){border-color:#fac680}.nx-attention__group:last-child{border-color:#98d8cd}.nx-attention h3{font:600 19px 'Segoe UI',sans-serif;letter-spacing:0;margin:0}.nx-attention p{font-size:14px;color:#e9def8;margin:5px 0 8px}.nx-attention ul{padding:0;list-style:none;margin:0}.nx-attention li{padding-top:8px;border-top:1px solid #756a85;margin-top:12px}.nx-attention p.nx-attention__title{color:white;font-size:17px;font-weight:600}
 .insight{font-size:18px;border-left:3px solid #197463;padding-left:15px}.model{display:grid;grid-template-columns:175px 1fr 85px;gap:14px;align-items:center;margin:12px 0;font-size:16px}.model b{text-align:right;font-variant-numeric:tabular-nums}.model span{background:#d0ded6}.model i{background:#619c93;height:15px;display:block}.model.best i{background:#0c5049}.model.best{font-weight:bold}
 #bench details{border-top:1px solid #b1c6bd;padding:15px 0 0}.allocation{display:flex;height:22px;background:#6b6186;margin:16px 0}.allocation i{background:#007467}
 .matrix{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:5px;text-align:center;font-size:16px;align-items:stretch}.matrix>*{display:grid;place-items:center;padding:12px 3px}.matrix b{border-radius:6px;font-size:23px;font-variant-numeric:tabular-nums;background:#d3e0d9}.matrix .correct{outline:2px solid #16584f;outline-offset:-2px}.matrix .on{background:#14594e;color:white}.matrix .wrong{background:#ffddb8;color:#5b3113}.matrix .title{font-weight:700}
 #libraries>figure,#football>figure{order:0}#libraries>div:first-child,#football>div:first-child{grid-column:1/-1;max-width:80ch}#campus>div:first-child{grid-column:1/-1;max-width:80ch}
-@media(max-width:800px){.nx-attention__content{grid-template-columns:1fr}.model{grid-template-columns:1fr auto;gap:3px}.model span{grid-row:2;grid-column:1/-1}.matrix{font-size:12px;gap:3px}.matrix b{font-size:18px}.choices button{padding:8px 11px;font-size:14px}.lab .row{gap:5px}.lab .note{font-size:13px}.nx-attention h2{font-size:18px}.nx-attention__header button{font-size:14px;padding:6px 10px}}
+@media(max-width:800px){.model{grid-template-columns:1fr auto;gap:3px}.model span{grid-row:2;grid-column:1/-1}.matrix{font-size:12px;gap:3px}.matrix b{font-size:18px}.choices button{padding:8px 11px;font-size:14px}.lab .row{gap:5px}.lab .note{font-size:13px}}
 
 
 #spotify .sp-counts{display:flex;gap:12px 7%;flex-wrap:wrap;margin:24px 0;font-size:14px}
@@ -80,8 +78,8 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 <a class=skip href=#work>Skip to projects</a><nav id=top><a href=#top>YH.</a><a href=#work>Work</a><a href=#about>About</a><a href=#contact>Contact</a><a href="resume.pdf">Résumé ↗</a></nav>
 <main id=main><header><div><span class=label>Data Analyst &nbsp; / &nbsp; Boston, MA</span><h1>Yifei Huang</h1><p>I’m a recent Informatics graduate from Northeastern University. I use SQL, R, Excel, Tableau and Power BI to study questions like how quickly fans can leave a stadium and which budgets to review first.</p><a class=btn href=#work>Explore my work ↓</a><a href="resume.pdf">View résumé ↗</a><div class=profiles><a href="https://www.linkedin.com/in/yifei-y-huang/">LinkedIn ↗</a><a href="https://github.com/Yifei0127">GitHub ↗</a></div></div>
 <svg class=hero preserveAspectRatio="xMidYMid slice" viewBox="0 0 500 380" aria-hidden=true><rect width="500" height="380" fill="#103b39"/><circle cx="338" cy="121" r="78" fill="#d7f494"/><g id=waves></g><text x="24" y="35" font-size="12" fill="white" font-family="monospace" letter-spacing="2">DATA ANALYTICS / 2026</text></svg></header>
-<div class=row id=work><h2>Selected work</h2><span class=label>Six projects</span></div>
-<div class=jump role=navigation aria-label="Project shortcuts"><a href="#football">01 &nbsp;World Cup transit</a><a href="#libraries">02 &nbsp;Library spending</a><a href="#campus">03 &nbsp;University growth</a><a href="#spotify">04 &nbsp;Spotify</a><a href="#chatboy">05 &nbsp;ChatBoy</a><a href="#nexus">06 &nbsp;Nexus</a></div>
+<div class=row id=work><h2>Selected work</h2><span class=label>Five projects</span></div>
+<div class=jump role=navigation aria-label="Project shortcuts"><a href="#football">01 &nbsp;World Cup transit</a><a href="#libraries">02 &nbsp;Library spending</a><a href="#campus">03 &nbsp;University growth</a><a href="#spotify">04 &nbsp;Spotify</a><a href="#chatboy">05 &nbsp;ChatBoy</a></div>
 <article id="football"><div><span class=label>01 / Transit operations · SQL, R &amp; Excel</span>
 <h3>World Cup 2026<br>Matchday transit planning</h3>
 <p>Could NJ TRANSIT move each post-match crowd in an hour? I modeled eight matches, checked five camera estimates against agency counts and compared ticket sales across seven Boston games.</p>
@@ -169,16 +167,11 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 <p id=caption>The reader predicts how the relationship will develop after reading a short story.</p>
 <div style="display:flex;gap:12px 28px;flex-wrap:wrap"><strong><a href="https://github.com/Yifei0127/ChatBoy-Usability-Analysis">View on GitHub ↗</a></strong><a href="chatboy-v15.mp4">Open the video separately ↗</a></div></section><div class=results><div><span class=label>Field notes &nbsp; / &nbsp; V15</span><h4>All six finished. Three needed a hint.</h4><p>Readers completed 33 of 36 tasks independently (91.7%). Two needed a hint during the introduction and a third at submission. That leaves just 3 of 6 (50%) who completed the whole session independently.</p></div><div id=dots><span class=label>Independent completion · Final six sessions</span></div></div>
 <details class=case><summary>How I measured independent completion</summary><div class=cols><div><h4>Six remote sessions · V15</h4><p>I counted a task as independent only when it was marked completed without help and the highest hint level was zero. I then checked whether each reader met that standard on all six tasks.</p><table><caption>Final build · six readers per step</caption><tr><th>Step</th><th>Unaided</th><th>Median time</th></tr><tr><td>Understand the introduction</td><td>4/6</td><td>97.5 s</td></tr><tr><td>Start the pre-test</td><td>6/6</td><td>28 s</td></tr><tr><td>Answer the first question</td><td>6/6</td><td>177.5 s</td></tr><tr><td>Highlight and explain</td><td>6/6</td><td>232.5 s</td></tr><tr><td>Change a highlight</td><td>6/6</td><td>43.5 s</td></tr><tr><td>Review and submit</td><td>5/6</td><td>87.5 s</td></tr></table></div><div><h4>What I’d test next</h4><p>Readers rated the clarity of the site’s purpose lowest (3.50/5). I’d shorten the introduction and ask new readers to explain the activity before they begin. At review, I’d ask what they expect to happen when they submit.</p><p>Highlighting and explaining took the longest, yet all six readers did it independently. I’d observe how much time goes into reading and reflection before changing that step.</p><h4>After the capstone</h4><p>This retrospective used AI-assisted SQL and R scripts to check aggregate results. The proposed follow-up tests have not been run.</p></div></div></details><details class=case><summary>Reader feedback and design changes</summary><div class=cols><div><h4>Linking several passages to one idea</h4><p>A reader might notice the same behavior twice. I designed the prototype so they could explain both passages together or write a separate note for each. The recording shows a reader adding a reason at 00:12 and revising their work at 00:38.</p><h4>A reader who saw nothing unusual</h4><p>One participant saw no cause for concern. The final prototype still required a highlight, so there was no way to record that answer. In a future test, I’d give readers that choice and check whether the scoring team could distinguish it from an unfinished session.</p></div><div><h4>Notes from 53 sessions</h4><p>Our team ran 33 sessions in person and 20 remotely. The logs cover 294 tasks across 49 sessions. Four V14 sessions had no task records, so I excluded them from task comparisons.</p><table><caption>Highlight and explain without help</caption><tr><th>Build</th><th>Setting</th><th>Readers</th></tr><tr><td>V14.2</td><td>In person</td><td>1 / 4</td></tr><tr><td>V14.1.1</td><td>Remote</td><td>3 / 7</td></tr><tr><td>V14.2.1</td><td>Remote</td><td>6 / 7</td></tr><tr><td>V15</td><td>Remote</td><td>6 / 6</td></tr></table><p>Different readers tried each version, so we couldn’t attribute a change in completion rates to any single design edit.</p></div></div></details><a class=return href="#work">Back to projects ↑</a></article>
-<article id="nexus"><div><span class=label>06 / Team prototype · JavaScript</span><h3>Nexus workspace</h3><p>Our team of three brought tasks from email, calendars, notes and chat into one prototype. I used JavaScript with AI coding assistance to build the “Needs attention” panel, including its loading and error messages. A teammate handled task retrieval and sorting.</p><p><a href="https://github.com/Yifei0127/Nexus-AI-Workspace">View on GitHub ↗</a></p><details><summary>One task, two reasons to flag it</summary><p>An overdue task can also be high priority. We counted it once, in the first group it matched. Try moving the deadline below to see the task switch groups.</p></details></div><figure><a href=nexus.png><img src=nexus.png alt="Nexus dashboard with a natural language query and task counts"></a><figcaption>Team prototype · Sample workspace data · Open image ↗</figcaption></figure><div class="lab night" id=tasks>
-<div class=row><h4>Try the attention panel</h4><small>Nexus · Live component</small></div>
-<p>Move the deadline for <b>Approve launch brief</b>. Watch where this high-priority task lands and how the total changes.</p>
-<div class=choices id=when aria-label="Launch brief deadline" role=group><button>Yesterday</button><button>Tomorrow</button><button>Next week</button><button>Completed</button></div>
-<div id=nx></div><p class=note>Original panel and grouping logic · Sample tasks · Clock fixed at Dec 8, 2026, 9 am</p></div>
-<details class=case><summary>Data flow and query checks</summary><div class=cols><div><h4>From sample data to the panel</h4><p>Our prototype used sample data for all four connectors. The panel groups sample tasks by urgency. Moving a deadline shows how one change affects the list.</p><p><b>Task flow</b><br>Workspace samples → FastAPI → grouped tasks → attention panel</p></div><div><h4>A missing user filter</h4><p>An early AI-generated query used the wrong column, reversed the priority order and left out the user filter. That last error was easy to miss. Someone else’s tasks could look perfectly ordinary. I’d test this with two accounts whose task lists have no overlap.</p></div></div></details><a class=return href="#work">Back to projects ↑</a></article>
 <section class=about id=about><div><h2>About me</h2><p>I studied Computer Science and Technology at Changzhou University and earned my MPS in Informatics at Northeastern University in December 2026.</p><p>I like asking what a metric leaves out. In <a href="#chatboy">ChatBoy</a>, most tasks looked easy when I counted them separately. Following each reader from start to finish showed where people needed help. I’d test a clearer introduction first.</p><p>I’m based in Boston and looking for entry-level roles in data analysis, business intelligence or operations analytics in the U.S.</p><a href=resume.pdf download>Download my résumé ↓</a></div><div><span class=label>Skills</span><p><b>Data analysis</b><br>R, SQL (basic queries in MySQL), Excel</p><p><b>Visualization</b><br>Tableau, Power BI</p><p><b>Statistical methods</b><br>Regression, model validation, sensitivity analysis</p><p><b>Business analysis</b><br>Benchmarking, scenario analysis, usability testing</p><p><b>Additional skills</b><br>Java, JavaScript, interactive prototyping</p></div></section></main>
 <footer id=contact><a href="https://www.linkedin.com/in/yifei-y-huang/">LinkedIn ↗</a><a href="https://github.com/Yifei0127">GitHub ↗</a><a href="mailto:yifei.y.huang@gmail.com">yifei.y.huang@gmail.com ↗</a><a href=#top>Back to top ↑</a></footer>
 <script>
 const $=s=>document.querySelector(s);
+if(location.hash==='#nexus') location.replace('#work');
 for(let j=0;j<42;j++){let d='';for(let x=0;x<=500;x+=2){let y=216+j*4.2-99*Math.sin(x/91-j*.054)*Math.exp(-Math.pow((x-248)/255,2))-23*Math.sin(x/48+j*.05);d+=(x?'L':'M')+x+' '+y.toFixed(1)}$('#waves').insertAdjacentHTML('beforeend','<path d="'+d+'" stroke="#73cec1" fill="none" stroke-width="1.2"/>')}
 const movie=$('#walk'),cover=$('#watch'),buttons=[...document.querySelectorAll('.chapters button')],descriptions=['The reader predicts how the relationship will develop after reading a short story.','The reader marks passages and explains what they noticed. A side panel keeps the evidence beside the explanation.','The reader checks their answers and returns to the story to revise a response before submission.','The results screen summarizes clues, offers three takeaways and explains the ratings.'];
 function playClip(){movie.play().catch(()=>{movie.controls=true;cover.hidden=true})}
@@ -188,273 +181,11 @@ movie.onended=()=>cover.hidden=false;
 buttons.forEach(b=>b.onclick=()=>{movie.currentTime=Number(b.dataset.at);playClip()});
 movie.ontimeupdate=()=>{let i=buttons.filter(b=>movie.currentTime>=Number(b.dataset.at)).length-1;buttons.forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));$('#caption').textContent=descriptions[i]};
 ['Introduction','Highlight & explain','Review & submit'].forEach((t,i)=>{let n=[4,6,5][i];$('#dots').insertAdjacentHTML('beforeend','<div class=dotrow>'+t+'<span aria-hidden=true>'+'<i></i>'.repeat(n)+'<i class=off></i>'.repeat(6-n)+'</span><b>'+n+'/6</b></div>')});
-;
-const NexusAttention=(()=>{const BUCKETS = [
-    {
-      key: 'overdue',
-      label: 'Overdue',
-      description: 'Past their due date',
-      test: (item, now) => item.dueAt !== null && item.dueAt < now
-    },
-    {
-      key: 'dueSoon',
-      label: 'Due soon',
-      description: 'Due by the end of tomorrow',
-      test: (item, now) => item.dueAt !== null && item.dueAt <= endOfTomorrow(now)
-    },
-    {
-      key: 'highPriority',
-      label: 'High priority',
-      description: 'Marked high priority and not started',
-      test: (item) => item.priority === 'high'
-    }
-  ];
-
-  /* ------------------------------------------------------------------
-     Dates
-
-     Due dates arrive as ISO strings and may be absent. Every comparison
-     goes through these helpers so date handling is in one place; a
-     malformed value becomes null rather than an Invalid Date that
-     silently fails every comparison it touches.
-     ------------------------------------------------------------------ */
-
-  function parseDate(value) {
-    if (!value) return null;
-    const parsed = new Date(value);
-    return Number.isNaN(parsed.getTime()) ? null : parsed;
-  }
-
-  function endOfTomorrow(now) {
-    const boundary = new Date(now);
-    boundary.setDate(boundary.getDate() + 2);
-    boundary.setHours(0, 0, 0, 0);
-    return boundary;
-  }
-
-  /* ------------------------------------------------------------------
-     Fetching
-     ------------------------------------------------------------------ */
-
-  const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 };
-
-  function compare(a, b) {
-    const aTime = a.dueAt ? a.dueAt.getTime() : Infinity;
-    const bTime = b.dueAt ? b.dueAt.getTime() : Infinity;
-    if (aTime !== bTime) return aTime - bTime;
-
-    const aPriority = PRIORITY_ORDER[a.priority] ?? 3;
-    const bPriority = PRIORITY_ORDER[b.priority] ?? 3;
-    if (aPriority !== bPriority) return aPriority - bPriority;
-
-    return a.title.localeCompare(b.title);
-  }
-
-  /* Assigns each item to its first matching bucket. `now` is injectable
-     so the bucketing can be tested against a fixed date rather than
-     whenever the test happens to run. */
-  function bucket(items, now = new Date()) {
-    const result = {};
-    BUCKETS.forEach((b) => {
-      result[b.key] = { label: b.label, description: b.description, items: [] };
-    });
-
-    items.forEach((item) => {
-      const match = BUCKETS.find((b) => b.test(item, now));
-      if (match) {
-        result[match.key].items.push(item);
-      }
-    });
-
-    BUCKETS.forEach((b) => result[b.key].items.sort(compare));
-    return result;
-  }
-
-  /* ------------------------------------------------------------------
-     Public interface
-     ------------------------------------------------------------------ */
-
-  /**
-   * Returns the three attention buckets, each with a label and a sorted
-   * array of items, plus a total.
-   *
-   * Only open tasks are considered: a completed task is not something
-   * that needs attention, however overdue it was.
-   *
-   * On failure the error is returned rather than thrown, so the panel can
-   * show a message in place of the list instead of the caller needing a
-   * try/catch around every render.
-   */
-  return {bucket};})();
-/* Nexus V9: presentation/controller only. Sumukh's api.js owns fetching,
-   classification and sorting. This file was developed with Codex assistance. */
-(function (global) {
-  'use strict';
-  const mounted = new WeakMap();
-  const groups = [
-    ['overdue', 'Overdue', 'Past their due date'],
-    ['dueSoon', 'Due soon', 'Due by the end of tomorrow'],
-    ['highPriority', 'High priority', 'Marked high priority and not started']
-  ];
-
-  function validate(result) {
-    if (!result || result.ok !== true || !result.buckets) throw new Error('Invalid task data. Please try again.');
-    const seen = new Set();
-    let count = 0;
-    for (const [key] of groups) {
-      const items = result.buckets[key]?.items;
-      if (!Array.isArray(items)) throw new Error('Invalid task data. Please try again.');
-      for (const item of items) {
-        if (!item || !['string', 'number'].includes(typeof item.id) ||
-            String(item.id).trim() === '' || typeof item.title !== 'string' ||
-            seen.has(String(item.id))) throw new Error('Invalid or duplicate task data. Please try again.');
-        seen.add(String(item.id));
-        count++;
-      }
-    }
-    if (!Number.isSafeInteger(result.total) || result.total !== count) throw new Error('Task counts do not match. Please try again.');
-    return count;
-  }
-
-  function mount(root, options = {}) {
-    if (!root || typeof root.replaceChildren !== 'function') throw new TypeError('A dedicated panel container is required.');
-    if (!options.api || typeof options.api.getAttentionItems !== 'function') throw new TypeError('Pass NexusAttention as the api option.');
-    mounted.get(root)?.destroy();
-    const doc = root.ownerDocument;
-    const api = options.api;
-    let generation = 0;
-    let destroyed = false;
-    const node = (tag, text, className) => {
-      const el = doc.createElement(tag);
-      if (text !== undefined) el.textContent = text;
-      if (className) el.className = className;
-      return el;
-    };
-    const panel = node('section', undefined, 'nx-attention');
-    panel.setAttribute('aria-label', 'Needs attention');
-    const header = node('div', undefined, 'nx-attention__header');
-    const heading = node('h2', 'Needs attention');
-    const refreshButton = node('button', 'Refresh', 'nx-attention__refresh');
-    refreshButton.type = 'button';
-    refreshButton.setAttribute('aria-label', 'Refresh needs attention tasks');
-    header.append(heading, refreshButton);
-    const status = node('p', 'Ready to load.', 'nx-attention__status');
-    status.setAttribute('role', 'status');
-    status.setAttribute('aria-atomic', 'true');
-    const errorBox = node('p', '', 'nx-attention__error');
-    errorBox.setAttribute('role', 'alert');
-    errorBox.hidden = true;
-    const content = node('div', undefined, 'nx-attention__content');
-    content.setAttribute('aria-busy', 'false');
-    panel.append(header, status, errorBox, content);
-    root.replaceChildren(panel);
-
-    function dueText(item) {
-      // Formatting only: no filtering, sorting or deadline classification here.
-      const date = item.dueAt;
-      if (!date || typeof date.getTime !== 'function' || !Number.isFinite(date.getTime())) return 'No due date';
-      return 'Due ' + new Intl.DateTimeFormat('en-US', {
-        dateStyle: 'medium', timeStyle: 'short'
-      }).format(date);
-    }
-
-    function render(result) {
-      const count = validate(result);
-      const fragment = doc.createDocumentFragment();
-      if (!count) {
-        fragment.append(node('p', 'No open tasks need attention.', 'nx-attention__empty'));
-      } else {
-        for (const [key, label, description] of groups) {
-          const items = result.buckets[key].items;
-          const section = node('section', undefined, 'nx-attention__group');
-          section.dataset.bucket = key;
-          section.append(node('h3', `${label} (${items.length})`), node('p', description, 'nx-attention__hint'));
-          if (!items.length) section.append(node('p', 'No tasks in this group.', 'nx-attention__empty'));
-          else {
-            const list = node('ul', undefined, 'nx-attention__list');
-            for (const item of items) {
-              const li = node('li', undefined, 'nx-attention__task');
-              li.dataset.taskId = String(item.id);
-              li.append(node('p', item.title.trim() || 'Untitled task', 'nx-attention__title'));
-              const priority = ['high', 'medium', 'low'].includes(item.priority) ? item.priority : 'unspecified';
-              li.append(node('p', `${dueText(item)} · Priority: ${priority}`, 'nx-attention__meta'));
-              // No raw HTML or task URLs are inserted. Task titles are always text.
-              list.append(li);
-            }
-            section.append(list);
-          }
-          fragment.append(section);
-        }
-      }
-      content.replaceChildren(fragment);
-      status.textContent = `${count} ${count === 1 ? 'task needs' : 'tasks need'} attention.`;
-    }
-
-    async function refresh() {
-      if (destroyed) return;
-      const current = ++generation;
-      panel.dataset.state = 'loading';
-      content.setAttribute('aria-busy', 'true');
-      content.replaceChildren();
-      errorBox.hidden = true;
-      errorBox.textContent = '';
-      status.textContent = 'Loading tasks…';
-      refreshButton.textContent = 'Refresh again';
-      try {
-        const result = await api.getAttentionItems();
-        if (destroyed || current !== generation) return;
-        if (result?.ok === false) throw new Error(typeof result.error === 'string' && result.error ? result.error : 'Could not load tasks. Please try again.');
-        render(result);
-        panel.dataset.state = 'ready';
-      } catch (error) {
-        if (destroyed || current !== generation) return;
-        content.replaceChildren();
-        panel.dataset.state = 'error';
-        status.textContent = 'Tasks could not be loaded.';
-        errorBox.textContent = error instanceof Error ? error.message : 'Could not load tasks. Please try again.';
-        errorBox.hidden = false;
-      } finally {
-        if (!destroyed && current === generation) {
-          content.setAttribute('aria-busy', 'false');
-          refreshButton.textContent = panel.dataset.state === 'error' ? 'Try again' : 'Refresh';
-        }
-      }
-    }
-    const clickRefresh = () => { void refresh(); };
-    refreshButton.addEventListener('click', clickRefresh);
-    const controller = {
-      refresh,
-      destroy() {
-        if (destroyed) return;
-        destroyed = true;
-        generation++;
-        refreshButton.removeEventListener('click', clickRefresh);
-        if (mounted.get(root) === controller) {
-          root.replaceChildren();
-          mounted.delete(root);
-        }
-      }
-    };
-    mounted.set(root, controller);
-    if (options.autoLoad !== false) void refresh();
-    return controller;
-  }
-  global.NexusAttentionPanel = Object.freeze({ mount });
-})(typeof window !== 'undefined' ? window : globalThis);
-
 function choose(id,show,start=0){
  const keys=[...document.querySelectorAll('#'+id+' button')];
  function activate(i){keys.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));show(i)}
  keys.forEach((el,i)=>el.onclick=()=>activate(i));activate(start)
 }
-let due=0;
-const panel=NexusAttentionPanel.mount($('#nx'),{autoLoad:false,api:{getAttentionItems(){
- const make=(id,title,day,priority)=>({id,title,dueAt:day?new Date(2026,11,day,14):null,priority});
- const tasks=[make(1,'Reply to supplier',6,'medium'),make(2,'Check event schedule',9,'low'),make(3,'Review access request',null,'high')];
- if(due!==3)tasks.push(make(4,'Approve launch brief',[7,9,15][due],'high'));
- return {ok:true,total:tasks.length,buckets:NexusAttention.bucket(tasks,new Date(2026,11,8,9))};
-}}});
-choose('when',i=>{due=i;panel.refresh()});
 const models=[['Population rule',21906,7375,55921],['Revenue rule',16628,5433,43824],['Linear regression',14664,7311,32672],['Random forest',14477,5927,31953],['Expanded regression',14456,6843,32167],['Tuned forest',14511,5813,32058]];
 choose('metric',i=>{
  const v=models.map(m=>m[i+1]),best=v.indexOf(Math.min(...v)),usd=x=>'$'+x.toLocaleString('en-US');
